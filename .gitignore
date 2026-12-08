@@ -1,0 +1,18 @@
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Sistema operativo y editores
+.DS_Store
+.vscode/
+
+# Datos crudos del INEGI (se descargan de las fuentes indicadas en el README)
+clean/input/
+write/input/00mun.*
+
+# Documentación del INEGI que viene con los microdatos
+clean/doc/
+
+# Artículos e informes de consulta (PDF con derechos de autor)
+/*.pdf

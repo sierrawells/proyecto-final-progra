@@ -1,0 +1,29 @@
+# Municipios creados después del Censo 2020: clave nueva -> clave del
+# municipio de 2020 del que se separaron, para usar la población del Censo
+# 2020 y los límites del Marco Geoestadístico 2020.
+# Con base en el Archivo Histórico de Localidades del INEGI: "Viene del
+# municipio..." de cada localidad del municipio nuevo, ponderado por la
+# población de 2020 de cada localidad.
+
+# San Felipe, B.C.: 97% de la población de Mexicali, 3% de Ensenada
+"02007": "02002"
+# Dzitbalché, Camp.: 100% de Calkiní
+"04013": "04001"
+# Las Vigas, Gro.: se separó de San Marcos (decreto 864 del Congreso de
+# Guerrero, 2021)
+"12082": "12053"
+# Ñuu Savi, Gro.: 100% de Ayutla de los Libres
+"12083": "12012"
+# Santa Cruz del Rincón, Gro.: se separó de Malinaltepec (decreto 861 del
+# Congreso de Guerrero, 2021)
+"12084": "12041"
+# San Nicolás, Gro.: 100% de Cuajinicuilapa
+"12085": "12023"
+# Villa de Pozos, S.L.P.: era una delegación del municipio de San Luis Potosí
+# (creado en 2024)
+"24059": "24028"
+# Eldorado, Sin.: 100% de Culiacán
+"25019": "25006"
+# Juan José Ríos, Sin.: ~80% de Guasave (la cabecera estaba en Guasave, con
+# una parte en Ahome), ~17% de Ahome, y el resto de El Fuerte y Sinaloa
+"25020": "25011"
