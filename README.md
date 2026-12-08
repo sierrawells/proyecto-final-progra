@@ -12,6 +12,8 @@ local, y compara los *hot spots* de ambos sexos con mapas interactivos de
 municipal del Marco Geoestadístico 2020 del INEGI. El resultado es un notebook
 explicativo con la estructura de un artículo.
 
+Presentación: [Google Slides](https://docs.google.com/presentation/d/1-UVy_ItnaFM_UEfD39T6bkmLc5bDedfiE35SxKTVQhw/edit?usp=sharing)
+
 El proyecto está organizado en dos tareas: `clean` y `write`.
 
 ## Directorios principales
