@@ -23,12 +23,17 @@ El proyecto está organizado en dos tareas: `clean` y `write`.
   Marco Geoestadístico 2020); los homicidios ocurridos en municipios creados
   después se asignan a su municipio "padre" según
   `hand/new_municipalities.yaml`.
-  * `1_clean_homicides.ipynb`: homicidios ocurridos de 2021 a 2025 por
-    municipio y año de ocurrencia y sexo de la víctima (EDR, bases de registro
-    de 2021 a 2025).
-  * `2_clean_population.ipynb`: población de hombres, de mujeres y total por
-    municipio del Censo 2020 (ITER), con los nombres de la entidad y del
-    municipio.
+  * `src/1_clean_homicides.py`: lee las bases de las EDR por año de registro
+    (2021 a 2025), selecciona los homicidios (`TIPO_DEFUN == 2`; en la base
+    de 2021 la variable se llama `PRESUNTO`) ocurridos en México de 2021 a
+    2025 con entidad y municipio de ocurrencia especificados, y los cuenta por
+    municipio, año de ocurrencia y sexo de la víctima. Genera
+    `output/1_clean_homicides.csv` (`cve_mun`, `year`, `sex` = `men`, `women`
+    o `unknown`, `homicides`; solo las combinaciones con al menos un
+    homicidio).
+  * `src/2_clean_population.py`: toma los renglones de totales municipales
+    del ITER del Censo 2020 y genera `output/2_clean_population.csv`
+    (`cve_mun`, `nom_ent`, `nom_mun`, `pop_men`, `pop_women`, `pop_total`).
 * `write`: `src/1_final_project.ipynb` es el documento final. Calcula las tasas
   anuales promedio de homicidio de cada sexo, construye el grafo de vecindad
   de los municipios (`networkx`) y la matriz $W$, calcula los índices de Moran
@@ -46,9 +51,10 @@ subdirectorios:
   `clean/output/1_clean_homicides.csv`. Los datos crudos del INEGI van en
   `clean/input/`, salvo la capa municipal del Marco Geoestadístico, que va en
   `write/input/`. Nada en `input/` se edita a mano ni con código.
-* `src/`: notebooks de Jupyter que convierten `input/` en `output/`. Se
-  numeran en el orden en que corren (`src/1_...`, luego `src/2_...`), y cada
-  archivo de salida empieza con el número del notebook que lo generó.
+* `src/`: código que convierte `input/` en `output/`: scripts de Python en
+  `clean` y el notebook de Jupyter del documento final en `write`. Se numeran
+  en el orden en que corren (`src/1_...`, luego `src/2_...`), y cada archivo
+  de salida empieza con el número del código que lo generó.
 * `output/`: todo lo que genera el código. Si se borra y se vuelve a correr el
   código, se regenera por completo.
 * `hand/`: archivos yaml que se editan a mano (tablas de equivalencias) y que
@@ -74,18 +80,23 @@ Requisitos: Python 3 con Jupyter, `pandas`, `pyogrio`, `pyyaml`, `geopandas`,
      nacional en CSV, guardar `ITER_NALCSV20.csv` en `clean/input/`.
    * [Marco Geoestadístico. Censo de Población y Vivienda 2020](https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=889463807469):
      copiar la capa municipal (`conjunto_de_datos/00mun.*`) a `write/input/`.
-2. Correr en orden los notebooks de `clean/src/` (`1_...`, `2_...`) y luego
-   `write/src/1_final_project.ipynb`, desde su carpeta `src/`.
+2. Correr los scripts de `clean/src/` en orden (funcionan desde cualquier
+   carpeta; aquí, desde la raíz del proyecto):
+   ```
+   python3 clean/src/1_clean_homicides.py
+   python3 clean/src/2_clean_population.py
+   ```
+3. Correr `write/src/1_final_project.ipynb` desde su carpeta `src/`.
 
 Si cambian los años, cambiar `YEARS` y `REGISTRATION_YEARS` al inicio de
-`clean/src/1_clean_homicides.ipynb` (y descargar las bases DEFUN de esos años
+`clean/src/1_clean_homicides.py` (y descargar las bases DEFUN de esos años
 de registro) y `YEARS` al inicio de `write/src/1_final_project.ipynb`.
 
 Para agregar los homicidios de 2025 registrados en 2026 (cuando el INEGI
 publique las EDR 2026, alrededor de noviembre de 2027): agregar 2026 a
-`REGISTRATION_YEARS` al inicio de `clean/src/1_clean_homicides.ipynb`, guardar
+`REGISTRATION_YEARS` al inicio de `clean/src/1_clean_homicides.py`, guardar
 `DEFUN26.dbf` en `clean/input/` y volver a correr
-`clean/src/1_clean_homicides.ipynb` y `write/src/1_final_project.ipynb`.
+`clean/src/1_clean_homicides.py` y `write/src/1_final_project.ipynb`.
 
 ## Licencia y contacto
 
